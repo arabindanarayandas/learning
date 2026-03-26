@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Technical Founder Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0C0E12;
+  --bg-card: #141720;
+  --bg-card-hover: #1A1E2A;
+  --bg-surface: #1C2030;
+  --accent: #4FD1C5;
+  --accent-dim: #2A7A72;
+  --accent-glow: rgba(79, 209, 197, 0.15);
+  --accent-warm: #F6AD55;
+  --accent-warm-dim: #C47828;
+  --text: #E2E8F0;
+  --text-dim: #8892A8;
+  --text-muted: #5A6478;
+  --border: #252A3A;
+  --success: #48BB78;
+  --phase1: #4FD1C5;
+  --phase2: #F6AD55;
+  --phase3: #E779C1;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: var(--bg); }
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: #7EEEE4; }
+
+/* ---- NOISE OVERLAY ---- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ---- NAV ---- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(12, 14, 18, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.nav-links { display: flex; gap: 0.25rem; }
+.nav-links a {
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition: all 0.2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text);
+  background: var(--bg-surface);
+}
+.nav-progress-bar {
+  position: absolute; bottom: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--phase1), var(--phase2), var(--phase3));
+  transition: width 0.5s ease;
+}
+.hamburger { display: none; background: none; border: none; color: var(--text); cursor: pointer; padding: 0.5rem; }
+.hamburger svg { width: 24px; height: 24px; }
+
+/* ---- HERO ---- */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40%; left: -20%;
+  width: 140%; height: 140%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(79,209,197,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 30%, rgba(246,173,85,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  max-width: 800px;
+  opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+}
+.hero h1 em { color: var(--accent); font-style: italic; }
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  max-width: 560px;
+  margin: 1.5rem auto 2.5rem;
+  opacity: 0; animation: fadeUp 0.6s 0.6s forwards;
+}
+.hero-stats {
+  display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeUp 0.6s 0.8s forwards;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--accent);
+}
+.hero-stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.hero-cta {
+  margin-top: 2.5rem;
+  opacity: 0; animation: fadeUp 0.6s 1s forwards;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  border: none; cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 0 30px rgba(79,209,197,0.2);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(79,209,197,0.35); color: var(--bg); }
+
+/* ---- SECTIONS ---- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+
+/* ---- PHASE TABS ---- */
+.phase-tabs {
+  display: flex; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+}
+.phase-tab {
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  transition: all 0.25s;
+}
+.phase-tab:hover { border-color: var(--text-muted); color: var(--text); }
+.phase-tab.active[data-phase="1"] { background: rgba(79,209,197,0.12); border-color: var(--phase1); color: var(--phase1); }
+.phase-tab.active[data-phase="2"] { background: rgba(246,173,85,0.12); border-color: var(--phase2); color: var(--phase2); }
+.phase-tab.active[data-phase="3"] { background: rgba(231,121,193,0.12); border-color: var(--phase3); color: var(--phase3); }
+
+/* ---- WEEK CARDS ---- */
+.weeks-grid { display: flex; flex-direction: column; gap: 1rem; }
+.week-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.week-card:hover { border-color: var(--text-muted); }
+.week-card.completed { border-color: var(--success); }
+.week-card.completed .week-header::after {
+  content: '✓ COMPLETED';
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--success);
+  background: rgba(72,187,120,0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+.week-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+.week-header-left { display: flex; align-items: center; gap: 1rem; }
+.week-num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.phase-1 .week-num { background: rgba(79,209,197,0.12); color: var(--phase1); }
+.phase-2 .week-num { background: rgba(246,173,85,0.12); color: var(--phase2); }
+.phase-3 .week-num { background: rgba(231,121,193,0.12); color: var(--phase3); }
+.week-title { font-weight: 600; font-size: 1.05rem; }
+.week-hours { font-size: 0.8rem; color: var(--text-muted); }
+.week-toggle {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  transition: all 0.25s;
+  color: var(--text-muted);
+}
+.week-card.open .week-toggle { transform: rotate(180deg); }
+.week-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.week-card.open .week-body { max-height: 3000px; }
+.week-content {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---- TOPIC BLOCKS ---- */
+.topic {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.topic:last-child { border-bottom: none; }
+.topic-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+.topic-desc {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+.topic-deliverable {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent-warm);
+  padding: 0.5rem 0.75rem;
+  background: rgba(246,173,85,0.06);
+  border-left: 2px solid var(--accent-warm);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 0.75rem;
+}
+
+/* ---- RESOURCE LINKS ---- */
+.resources-list { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
+.resource-link {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  font-size: 0.82rem;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+.resource-link:hover { border-color: var(--border); background: var(--bg-card-hover); color: var(--text); }
+.resource-tag {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.tag-video { background: rgba(239,68,68,0.15); color: #F87171; }
+.tag-read { background: rgba(79,209,197,0.15); color: var(--accent); }
+.tag-course { background: rgba(168,85,247,0.15); color: #C084FC; }
+.tag-tool { background: rgba(246,173,85,0.15); color: var(--accent-warm); }
+.tag-docs { background: rgba(96,165,250,0.15); color: #93C5FD; }
+.tag-practice { background: rgba(72,187,120,0.15); color: #86EFAC; }
+
+/* ---- CHECKBOX ---- */
+.week-check {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin-top: 1rem; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.week-check input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 20px; height: 20px;
+  border: 2px solid var(--text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.week-check input[type="checkbox"]:checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+.week-check input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+}
+.week-check label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+/* ---- RESOURCES SECTION ---- */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+.resource-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.25s;
+}
+.resource-card:hover { border-color: var(--text-muted); transform: translateY(-2px); }
+.resource-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.resource-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
+.resource-card p { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.75rem; }
+.resource-card-link { font-family: var(--mono); font-size: 0.78rem; }
+
+/* ---- DAILY SYSTEM ---- */
+.daily-blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.daily-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.daily-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.daily-block:nth-child(1)::before { background: var(--phase1); }
+.daily-block:nth-child(2)::before { background: var(--phase2); }
+.daily-block:nth-child(3)::before { background: var(--phase3); }
+.daily-block:nth-child(4)::before { background: var(--success); }
+.daily-block-time {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.daily-block h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+.daily-block p { font-size: 0.85rem; color: var(--text-dim); }
+
+/* ---- PROGRESS DASHBOARD ---- */
+.progress-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.progress-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+}
+.progress-card-num {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+}
+.progress-card-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.25rem;
+}
+.progress-bar-container {
+  background: var(--bg-surface);
+  border-radius: 100px;
+  height: 10px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--phase1), var(--phase2), var(--phase3));
+  transition: width 0.6s ease;
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- FOOTER ---- */
+.footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .nav-links { 
+    display: none; position: absolute; top: 60px; left: 0; right: 0;
+    flex-direction: column; background: rgba(12,14,18,0.95); backdrop-filter: blur(20px);
+    padding: 1rem; border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .hamburger { display: block; }
+  .hero-stats { gap: 1.5rem; }
+  .section { padding: 3rem 1.25rem; }
+  .week-header { padding: 1rem; flex-wrap: wrap; }
+  .week-content { padding: 0 1rem 1rem; }
+  .daily-blocks { grid-template-columns: 1fr; }
+  .resources-grid { grid-template-columns: 1fr; }
+  .progress-overview { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#hero" class="nav-brand">TFC</a>
+  <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="nav-links">
+    <a href="#curriculum" onclick="closeMobileNav()">Curriculum</a>
+    <a href="#resources" onclick="closeMobileNav()">Resources</a>
+    <a href="#daily" onclick="closeMobileNav()">Daily System</a>
+    <a href="#progress" onclick="closeMobileNav()">Progress</a>
+  </div>
+  <div class="nav-progress-bar" id="navProgress"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-label">Designed for Auro &middot; Co-founder, Invari.ai</div>
+  <h1>The Technical Founder <em>Curriculum</em></h1>
+  <p class="hero-sub">26 weeks to become the kind of technical founder that engineers respect, investors trust, and competitors can't dismiss.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">26</div>
+      <div class="hero-stat-label">Weeks</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">Phases</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">2-3h</div>
+      <div class="hero-stat-label">Daily</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num" id="heroCompleted">0</div>
+      <div class="hero-stat-label">Completed</div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#curriculum" class="btn-primary">Start Learning →</a>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="section" id="curriculum">
+  <div class="section-label">Curriculum</div>
+  <div class="section-title">Your 26-Week Path</div>
+  <div class="section-desc">Every week has topics, resources, and a concrete deliverable. If you can't produce the deliverable, repeat the week. No skipping.</div>
+  
+  <div class="phase-tabs">
+    <button class="phase-tab active" data-phase="1" onclick="filterPhase(1)">Phase 1: Foundations (W1–8)</button>
+    <button class="phase-tab" data-phase="2" onclick="filterPhase(2)">Phase 2: AI Depth (W9–18)</button>
+    <button class="phase-tab" data-phase="3" onclick="filterPhase(3)">Phase 3: World-Class (W19–26)</button>
+    <button class="phase-tab" data-phase="0" onclick="filterPhase(0)">All Weeks</button>
+  </div>
+
+  <div class="weeks-grid" id="weeksGrid">
+    <!-- Generated by JS -->
+  </div>
+</section>
+
+<!-- RESOURCES HUB -->
+<section class="section" id="resources">
+  <div class="section-label">Resource Hub</div>
+  <div class="section-title">Everything You Need</div>
+  <div class="section-desc">Curated resources — no hunting around. Click and start learning.</div>
+
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="resource-card-icon">🐍</div>
+      <h3>Automate the Boring Stuff with Python</h3>
+      <p>The best free Python book for non-programmers. Practical from page 1. Your primary Python resource for Weeks 2-3.</p>
+      <a class="resource-card-link" href="https://automatetheboringstuff.com/" target="_blank">automatetheboringstuff.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🧠</div>
+      <h3>Andrej Karpathy — Intro to LLMs</h3>
+      <p>The single best 1-hour explanation of how LLMs work. Watch this in Week 4. Then rewatch it in Week 12.</p>
+      <a class="resource-card-link" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">YouTube — 1hr video →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🔮</div>
+      <h3>Andrej Karpathy — Building GPT from Scratch</h3>
+      <p>Deeper dive into transformer architecture. Don't try to code along — just absorb the mental model. Week 4-5 viewing.</p>
+      <a class="resource-card-link" href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank">YouTube — 2hr video →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">📘</div>
+      <h3>Anthropic API Documentation</h3>
+      <p>Your primary reference for Week 5. Learn the Messages API, tool use, streaming, and system prompts. Invari's ecosystem.</p>
+      <a class="resource-card-link" href="https://docs.anthropic.com" target="_blank">docs.anthropic.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">⚡</div>
+      <h3>OpenAI API Documentation</h3>
+      <p>Your comparison reference for Week 5. Function calling, JSON mode, assistants API. Your customers use these.</p>
+      <a class="resource-card-link" href="https://platform.openai.com/docs" target="_blank">platform.openai.com/docs →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🔧</div>
+      <h3>Git & GitHub Tutorial</h3>
+      <p>Official GitHub learning paths. Essential for Week 1 and every week after. Learn to clone, commit, push, pull, branch.</p>
+      <a class="resource-card-link" href="https://docs.github.com/en/get-started/start-your-journey/git-and-github-learning-resources" target="_blank">GitHub Learning Resources →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">📐</div>
+      <h3>OpenAPI Specification</h3>
+      <p>THE reference for Invari's core domain. Master this in Week 11. Bookmark it — you'll return to it constantly.</p>
+      <a class="resource-card-link" href="https://swagger.io/specification/" target="_blank">swagger.io/specification →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🗄️</div>
+      <h3>SQLBolt — Interactive SQL Lessons</h3>
+      <p>Learn SQL interactively in the browser. 20 short lessons. Perfect for Week 7. Complete all exercises.</p>
+      <a class="resource-card-link" href="https://sqlbolt.com/" target="_blank">sqlbolt.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🦜</div>
+      <h3>LangChain Documentation</h3>
+      <p>The dominant agent framework. Week 9 deep dive. Focus on chains, tools, memory, and LangGraph for agent workflows.</p>
+      <a class="resource-card-link" href="https://python.langchain.com/docs/get_started/introduction" target="_blank">LangChain Docs →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">📊</div>
+      <h3>JavaScript.info</h3>
+      <p>The most comprehensive free JS tutorial. Your primary resource for Weeks 15-16 when learning TypeScript/JS.</p>
+      <a class="resource-card-link" href="https://javascript.info/" target="_blank">javascript.info →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">📖</div>
+      <h3>Designing Data-Intensive Applications</h3>
+      <p>THE book on system design. Read chapters 1-4 during Week 14. Conceptual — not hands-on. Buy the book.</p>
+      <a class="resource-card-link" href="https://dataintensive.net/" target="_blank">dataintensive.net →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🐳</div>
+      <h3>Docker Getting Started Guide</h3>
+      <p>Containers are everywhere. Learn just enough in Week 10 to dockerize an app. Official docs are the best resource.</p>
+      <a class="resource-card-link" href="https://docs.docker.com/get-started/" target="_blank">Docker Get Started →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🎧</div>
+      <h3>Latent Space Podcast</h3>
+      <p>Technical AI conversations. Listen weekly from Week 19 onwards. Covers agents, infrastructure, and industry trends.</p>
+      <a class="resource-card-link" href="https://www.latent.space/podcast" target="_blank">latent.space/podcast →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">📬</div>
+      <h3>The Batch — Andrew Ng's Newsletter</h3>
+      <p>Weekly AI news digest. Subscribe from Week 1. 5-min read every Wednesday. Stay current effortlessly.</p>
+      <a class="resource-card-link" href="https://www.deeplearning.ai/the-batch/" target="_blank">deeplearning.ai/the-batch →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🔗</div>
+      <h3>Simon Willison's Blog</h3>
+      <p>Practical AI engineering insights from one of the best practitioners. Bookmark and read 2-3 posts per week.</p>
+      <a class="resource-card-link" href="https://simonwillison.net/" target="_blank">simonwillison.net →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🤖</div>
+      <h3>Claude — Your AI Tutor</h3>
+      <p>Your secret weapon for the entire curriculum. Use as tutor, code reviewer, quiz master, and sparring partner. Already here.</p>
+      <a class="resource-card-link" href="https://claude.ai" target="_blank">claude.ai →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">🛠️</div>
+      <h3>VS Code — Code Editor</h3>
+      <p>Set this up in Week 1 Day 1. Install Python and JavaScript extensions. This is where you'll live for 6 months.</p>
+      <a class="resource-card-link" href="https://code.visualstudio.com/" target="_blank">code.visualstudio.com →</a>
+    </div>
+    <div class="resource-card">
+      <div class="resource-card-icon">📮</div>
+      <h3>Postman — API Testing Tool</h3>
+      <p>Test APIs visually before writing code. Essential for Week 6 when you deep-dive into HTTP and REST.</p>
+      <a class="resource-card-link" href="https://www.postman.com/" target="_blank">postman.com →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY SYSTEM -->
+<section class="section" id="daily">
+  <div class="section-label">The System</div>
+  <div class="section-title">Your Daily Rhythm</div>
+  <div class="section-desc">Consistency beats intensity. Follow this structure every day, 6 days a week.</div>
+
+  <div class="daily-blocks">
+    <div class="daily-block">
+      <div class="daily-block-time">Morning &middot; 30 min</div>
+      <h3>Learn</h3>
+      <p>Read or watch the day's material. Take notes in your own words. Don't passively consume — actively engage.</p>
+    </div>
+    <div class="daily-block">
+      <div class="daily-block-time">Afternoon &middot; 60–90 min</div>
+      <h3>Build</h3>
+      <p>Hands-on coding, building, breaking. Use Claude as your pair programmer. Never copy-paste code you don't understand.</p>
+    </div>
+    <div class="daily-block">
+      <div class="daily-block-time">Night &middot; 15–30 min</div>
+      <h3>Reflect</h3>
+      <p>Write: What did I learn? What confused me? What do I want to explore? This is where retention happens.</p>
+    </div>
+    <div class="daily-block">
+      <div class="daily-block-time">Sunday &middot; 1 hour</div>
+      <h3>Review</h3>
+      <p>Review the week's notes. Produce the deliverable. If you can't, repeat the week. Plan the next week.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="section" id="progress">
+  <div class="section-label">Your Progress</div>
+  <div class="section-title">Dashboard</div>
+  <div class="section-desc">Track your journey. Check off weeks as you complete them. Your data is saved locally in your browser.</div>
+
+  <div class="progress-overview">
+    <div class="progress-card">
+      <div class="progress-card-num" id="completedCount" style="color: var(--success)">0</div>
+      <div class="progress-card-label">Weeks Completed</div>
+    </div>
+    <div class="progress-card">
+      <div class="progress-card-num" id="remainingCount" style="color: var(--accent)">26</div>
+      <div class="progress-card-label">Weeks Remaining</div>
+    </div>
+    <div class="progress-card">
+      <div class="progress-card-num" id="currentPhase" style="color: var(--phase1)">1</div>
+      <div class="progress-card-label">Current Phase</div>
+    </div>
+    <div class="progress-card">
+      <div class="progress-card-num" id="percentComplete" style="color: var(--accent-warm)">0%</div>
+      <div class="progress-card-label">Complete</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+  </div>
+  
+  <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-top: 0.5rem;">Mark weeks complete using the checkboxes in each week card above</p>
+</section>
+
+<footer class="footer">
+  <p>The Technical Founder Curriculum &middot; Built for Auro &middot; 2026</p>
+  <p style="margin-top: 0.35rem;">Not a Stanford degree. Something potentially more useful.</p>
+</footer>
+
+<script>
+// ---- CURRICULUM DATA ----
+const weeks = [
+  // PHASE 1
+  { phase: 1, week: "1", title: "How Computers Actually Think", hours: "12–15", topics: [
+    { name: "Terminal & CLI", desc: "Navigate filesystems, run commands, understand paths, permissions, environment variables. This is how engineers live.", deliverable: "Set up your dev environment (VS Code + terminal) from scratch", resources: [
+      { label: "VS Code Download", url: "https://code.visualstudio.com/", tag: "tool" },
+      { label: "Command Line Crash Course", url: "https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Command_line", tag: "read" },
+      { label: "Linux Command Line Basics — freeCodeCamp", url: "https://www.youtube.com/watch?v=ZtqBQ68cfJc", tag: "video" },
+    ]},
+    { name: "How Code Runs", desc: "What happens when you type 'python script.py' — compilation vs interpretation, memory, CPU basics. Mental model only, not deep CS.", deliverable: "Run 10 different terminal commands and explain what each does", resources: [
+      { label: "How Computers Work — Khan Academy", url: "https://www.khanacademy.org/computing/computer-science/how-computers-work2", tag: "course" },
+      { label: "What Happens When You Run Python", url: "https://realpython.com/run-python-scripts/", tag: "read" },
+    ]},
+    { name: "Git Basics", desc: "Clone, commit, push, pull, branches. You MUST know this to read Invari's codebase and understand Dhritiman's PRs.", deliverable: "Clone Invari's repo and read through the file structure", resources: [
+      { label: "Git & GitHub for Beginners — freeCodeCamp", url: "https://www.youtube.com/watch?v=RGOj5yH7evk", tag: "video" },
+      { label: "GitHub Learning Paths", url: "https://docs.github.com/en/get-started/start-your-journey/git-and-github-learning-resources", tag: "docs" },
+      { label: "Interactive Git Tutorial", url: "https://learngitbranching.js.org/", tag: "practice" },
+    ]},
+  ]},
+  { phase: 1, week: "2", title: "Python — The Language of AI", hours: "14–16", topics: [
+    { name: "Python Fundamentals", desc: "Variables, types, conditionals, loops, functions. Not theory — build small programs from day 1.", deliverable: "Write a script that reads a CSV and outputs a summary", resources: [
+      { label: "Automate the Boring Stuff (Ch. 1-4)", url: "https://automatetheboringstuff.com/2e/chapter1/", tag: "read" },
+      { label: "Python for Beginners — freeCodeCamp (6hr)", url: "https://www.youtube.com/watch?v=eWRfhZUzrAc", tag: "video" },
+      { label: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/", tag: "docs" },
+    ]},
+    { name: "Data Structures", desc: "Lists, dictionaries, sets, tuples. When to use which. JSON as the universal data format — critical for API work.", deliverable: "Build a simple contact book that saves/loads from JSON", resources: [
+      { label: "Automate the Boring Stuff (Ch. 5-6)", url: "https://automatetheboringstuff.com/2e/chapter5/", tag: "read" },
+      { label: "Python Data Structures — Real Python", url: "https://realpython.com/python-data-structures/", tag: "read" },
+    ]},
+    { name: "Error Handling", desc: "Try/except, reading tracebacks, debugging. This is 40% of real programming.", deliverable: "Debug 5 intentionally broken scripts (ask Claude to generate these)", resources: [
+      { label: "Python Exceptions — Real Python", url: "https://realpython.com/python-exceptions/", tag: "read" },
+      { label: "Debugging in VS Code", url: "https://code.visualstudio.com/docs/python/debugging", tag: "docs" },
+    ]},
+  ]},
+  { phase: 1, week: "3", title: "Python for Real Work", hours: "14–16", topics: [
+    { name: "File I/O & APIs", desc: "Reading/writing files, HTTP requests with the requests library, parsing JSON responses. The bridge to everything AI.", deliverable: "Write a script that calls a public API and saves results", resources: [
+      { label: "Automate the Boring Stuff (Ch. 7-9)", url: "https://automatetheboringstuff.com/2e/chapter7/", tag: "read" },
+      { label: "Requests Library Quickstart", url: "https://requests.readthedocs.io/en/latest/user/quickstart/", tag: "docs" },
+      { label: "Free Public APIs List", url: "https://github.com/public-apis/public-apis", tag: "tool" },
+    ]},
+    { name: "Libraries & Packages", desc: "pip, virtual environments, requirements.txt. How the Python ecosystem works.", deliverable: "Set up a project with 3+ dependencies from scratch", resources: [
+      { label: "Managing Packages with pip", url: "https://packaging.python.org/en/latest/tutorials/installing-packages/", tag: "docs" },
+      { label: "Virtual Environments Explained", url: "https://realpython.com/python-virtual-environments-a-primer/", tag: "read" },
+    ]},
+    { name: "Functions & Modules", desc: "Writing reusable code, imports, project structure. Think like a builder, not a scripter.", deliverable: "Refactor your week 2–3 scripts into a clean project structure", resources: [
+      { label: "Python Modules & Packages", url: "https://realpython.com/python-modules-packages/", tag: "read" },
+      { label: "Structuring Python Projects", url: "https://docs.python-guide.org/writing/structure/", tag: "read" },
+    ]},
+  ]},
+  { phase: 1, week: "4", title: "How AI Actually Works", hours: "12–15", topics: [
+    { name: "LLM Mental Model", desc: "Tokens, context windows, attention, parameters, training vs inference. Not math — intuition.", deliverable: "Write a 1-page explainer of how LLMs work for a non-technical friend", resources: [
+      { label: "Andrej Karpathy — Intro to LLMs (1hr)", url: "https://www.youtube.com/watch?v=zjkBMFhNj_g", tag: "video" },
+      { label: "The Illustrated Transformer", url: "https://jalammar.github.io/illustrated-transformer/", tag: "read" },
+      { label: "What are Tokens? — Anthropic", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching", tag: "docs" },
+    ]},
+    { name: "Prompt Engineering", desc: "System prompts, few-shot, chain-of-thought, structured outputs. This is a genuine skill, not a buzzword.", deliverable: "Build a prompt library of 10 prompts that solve real tasks you face daily", resources: [
+      { label: "Anthropic Prompt Engineering Guide", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", tag: "docs" },
+      { label: "OpenAI Prompt Engineering Guide", url: "https://platform.openai.com/docs/guides/prompt-engineering", tag: "docs" },
+      { label: "Prompt Engineering Course — DeepLearning.AI", url: "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/", tag: "course" },
+    ]},
+    { name: "AI Landscape", desc: "OpenAI vs Anthropic vs open-source. Models, pricing, capabilities, trade-offs. Where Invari sits.", deliverable: "Create a comparison matrix of top 5 model providers", resources: [
+      { label: "AI Model Comparison — Artificial Analysis", url: "https://artificialanalysis.ai/", tag: "tool" },
+      { label: "Hugging Face Model Hub", url: "https://huggingface.co/models", tag: "tool" },
+    ]},
+  ]},
+  { phase: 1, week: "5", title: "Building with AI APIs", hours: "14–16", topics: [
+    { name: "Anthropic API Deep Dive", desc: "Authentication, messages endpoint, streaming, tool use, system prompts. Hands-on with Claude's API.", deliverable: "Build a CLI chatbot using Claude's API", resources: [
+      { label: "Anthropic API Quickstart", url: "https://docs.anthropic.com/en/docs/initial-setup", tag: "docs" },
+      { label: "Anthropic Python SDK", url: "https://github.com/anthropics/anthropic-sdk-python", tag: "docs" },
+      { label: "Tool Use Guide — Anthropic", url: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview", tag: "docs" },
+    ]},
+    { name: "OpenAI API", desc: "Same patterns, different syntax. Function calling, JSON mode. Critical because Invari's customers use these.", deliverable: "Build the same chatbot with OpenAI's API to see the differences", resources: [
+      { label: "OpenAI API Quickstart", url: "https://platform.openai.com/docs/quickstart", tag: "docs" },
+      { label: "OpenAI Function Calling", url: "https://platform.openai.com/docs/guides/function-calling", tag: "docs" },
+    ]},
+    { name: "Error Handling in APIs", desc: "Rate limits, retries, exponential backoff, timeout handling. This is literally what Invari fixes.", deliverable: "Add robust error handling to your chatbots", resources: [
+      { label: "Anthropic Rate Limits", url: "https://docs.anthropic.com/en/api/rate-limits", tag: "docs" },
+      { label: "Exponential Backoff Explained", url: "https://cloud.google.com/iot/docs/how-tos/exponential-backoff", tag: "read" },
+    ]},
+  ]},
+  { phase: 1, week: "6", title: "APIs, REST, and OpenAPI", hours: "14–16", topics: [
+    { name: "HTTP Deep Dive", desc: "Methods (GET/POST/PUT/DELETE), headers, status codes, authentication. The internet's plumbing.", deliverable: "Use Postman/curl to call 10 different APIs manually", resources: [
+      { label: "HTTP Overview — MDN", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", tag: "docs" },
+      { label: "HTTP Status Codes Reference", url: "https://httpstatuses.com/", tag: "read" },
+      { label: "Postman Learning Center", url: "https://learning.postman.com/", tag: "tool" },
+    ]},
+    { name: "REST API Design", desc: "Resources, endpoints, request/response patterns, pagination, versioning. How APIs are designed and why.", deliverable: "Design an API spec for a simple todo app (on paper)", resources: [
+      { label: "REST API Tutorial", url: "https://restfulapi.net/", tag: "read" },
+      { label: "API Design Best Practices — Microsoft", url: "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design", tag: "read" },
+    ]},
+    { name: "OpenAPI / Swagger", desc: "CRITICAL FOR INVARI. Read and write OpenAPI specs. Schema definitions, validation, auto-repair context.", deliverable: "Read Invari's OpenAPI handling code and annotate with comments", resources: [
+      { label: "OpenAPI 3.1 Specification", url: "https://swagger.io/specification/", tag: "docs" },
+      { label: "Swagger Editor — Try Live", url: "https://editor.swagger.io/", tag: "tool" },
+      { label: "OpenAPI Guide for Beginners", url: "https://learn.openapis.org/", tag: "course" },
+    ]},
+  ]},
+  { phase: 1, week: "7", title: "Data & Databases", hours: "12–15", topics: [
+    { name: "SQL Basics", desc: "SELECT, WHERE, JOIN, GROUP BY. 80% of data work is these 4 operations.", deliverable: "Query a sample database to answer 10 business questions", resources: [
+      { label: "SQLBolt — Interactive Lessons", url: "https://sqlbolt.com/", tag: "practice" },
+      { label: "SQL Tutorial — W3Schools", url: "https://www.w3schools.com/sql/", tag: "course" },
+    ]},
+    { name: "NoSQL Concepts", desc: "Document stores (MongoDB), key-value (Redis), vector databases. When to use what.", deliverable: "Explain to Claude when you'd pick SQL vs NoSQL for 5 different scenarios", resources: [
+      { label: "SQL vs NoSQL — MongoDB", url: "https://www.mongodb.com/nosql-explained/nosql-vs-sql", tag: "read" },
+      { label: "Redis in 100 Seconds — Fireship", url: "https://www.youtube.com/watch?v=G1rOthIU-uo", tag: "video" },
+    ]},
+    { name: "Data for AI", desc: "Embeddings, vector similarity, RAG basics. How AI apps store and retrieve knowledge.", deliverable: "Build a simple search using embeddings", resources: [
+      { label: "What Are Embeddings? — Vicki Boykis", url: "https://vickiboykis.com/what_are_embeddings/", tag: "read" },
+      { label: "Pinecone — Vector DB Learning Center", url: "https://www.pinecone.io/learn/", tag: "course" },
+    ]},
+  ]},
+  { phase: 1, week: "8", title: "Phase 1 Capstone", hours: "16–18", topics: [
+    { name: "Integration Project", desc: "Build a complete small app: Python + API calls + file handling + error handling + data storage.", deliverable: "Build a tool that fetches a URL, summarizes it with Claude, and saves the result", resources: [
+      { label: "BeautifulSoup — Web Scraping", url: "https://www.crummy.com/software/BeautifulSoup/bs4/doc/", tag: "docs" },
+      { label: "Project Structure Best Practices", url: "https://docs.python-guide.org/writing/structure/", tag: "read" },
+    ]},
+    { name: "Code Reading", desc: "Spend 2 full sessions reading Invari's codebase. Follow the flow, not every line.", deliverable: "Write a document mapping Invari's codebase: what each major file/folder does", resources: [
+      { label: "How to Read Code — Khalil Stemmler", url: "https://khalilstemmler.com/articles/how-to-read-code/", tag: "read" },
+    ]},
+    { name: "Self Assessment", desc: "Can you read a Python PR? Call any AI API? Explain LLMs to a non-technical person?", deliverable: "Record a 5-minute video explaining Invari's tech to an imaginary investor", resources: [
+      { label: "Loom — Screen Recording", url: "https://www.loom.com/", tag: "tool" },
+    ]},
+  ]},
+  // PHASE 2
+  { phase: 2, week: "9", title: "AI Agents — The New Paradigm", hours: "14–16", topics: [
+    { name: "Agent Architecture", desc: "Agent vs chatbot? Tool use, planning loops, ReAct pattern, memory. Design agent workflows.", deliverable: "Diagram 3 different agent architectures and explain trade-offs", resources: [
+      { label: "LangChain Agents Conceptual Guide", url: "https://python.langchain.com/docs/concepts/agents/", tag: "docs" },
+      { label: "Building Effective Agents — Anthropic", url: "https://www.anthropic.com/engineering/building-effective-agents", tag: "read" },
+      { label: "What Are AI Agents? — Harrison Chase", url: "https://blog.langchain.dev/what-is-an-agent/", tag: "read" },
+    ]},
+    { name: "LangChain / LangGraph", desc: "Build simple agents. Chains, tools, memory. Break things and understand why.", deliverable: "Build an agent that can search the web and answer questions with sources", resources: [
+      { label: "LangChain Quickstart", url: "https://python.langchain.com/docs/get_started/introduction", tag: "docs" },
+      { label: "LangGraph Tutorial", url: "https://langchain-ai.github.io/langgraph/tutorials/introduction/", tag: "course" },
+    ]},
+    { name: "Agent Failure Modes", desc: "Hallucination, infinite loops, wrong tool selection, context overflow. Invari's bread and butter.", deliverable: "Document 10 ways an AI agent can fail and how Invari could help each", resources: [
+      { label: "LLM Failure Modes — Eugene Yan", url: "https://eugeneyan.com/writing/llm-patterns/", tag: "read" },
+    ]},
+  ]},
+  { phase: 2, week: "10", title: "Production AI Systems", hours: "14–16", topics: [
+    { name: "Deployment Basics", desc: "Docker containers, environment variables, basic cloud concepts. Enough to understand deployment conversations.", deliverable: "Dockerize your Phase 1 capstone project", resources: [
+      { label: "Docker Getting Started", url: "https://docs.docker.com/get-started/", tag: "docs" },
+      { label: "Docker in 100 Seconds — Fireship", url: "https://www.youtube.com/watch?v=Gjnup-PuquQ", tag: "video" },
+      { label: "Docker for Beginners — freeCodeCamp", url: "https://www.youtube.com/watch?v=fqMOX6JJhGo", tag: "video" },
+    ]},
+    { name: "Observability", desc: "Logging, monitoring, tracing for AI systems. LangSmith, Helicone, Braintrust — competitors and adjacent tools.", deliverable: "Set up basic logging and monitoring for your agent from week 9", resources: [
+      { label: "LangSmith Docs", url: "https://docs.smith.langchain.com/", tag: "docs" },
+      { label: "Helicone — LLM Observability", url: "https://www.helicone.ai/", tag: "tool" },
+    ]},
+    { name: "Cost & Latency", desc: "Token costs, caching strategies, model selection for cost optimization. Real production concerns.", deliverable: "Create a cost model for a hypothetical AI feature at Trumio", resources: [
+      { label: "LLM Pricing Comparison", url: "https://artificialanalysis.ai/", tag: "tool" },
+      { label: "Prompt Caching — Anthropic", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching", tag: "docs" },
+    ]},
+  ]},
+  { phase: 2, week: "11", title: "OpenAPI & API Reliability Deep Dive", hours: "16–18", topics: [
+    { name: "OpenAPI Spec Mastery", desc: "Read, write, validate OpenAPI 3.0/3.1 fluently. Schema validation, $ref, allOf/oneOf/anyOf. Invari's core domain.", deliverable: "Write a complete OpenAPI spec for a medium-complexity API from scratch", resources: [
+      { label: "OpenAPI 3.1 Specification", url: "https://swagger.io/specification/", tag: "docs" },
+      { label: "Swagger Editor", url: "https://editor.swagger.io/", tag: "tool" },
+      { label: "OpenAPI Learn Guide", url: "https://learn.openapis.org/", tag: "course" },
+    ]},
+    { name: "API Failure Patterns", desc: "Malformed requests, schema drift, version mismatches, auth failures. Build a taxonomy for Invari.", deliverable: "Create Invari's 'Failure Pattern Catalog' — a reference document for the team", resources: [
+      { label: "Common API Errors — Postman", url: "https://learning.postman.com/docs/sending-requests/troubleshooting-api-requests/", tag: "read" },
+    ]},
+    { name: "Request Repair Logic", desc: "How Invari's proxy auto-repairs requests. Read the core repair logic. Understand the decision tree.", deliverable: "Whiteboard Invari's repair flow from intercepted request to corrected output", resources: [
+      { label: "Invari's GitHub Repository", url: "https://github.com/InvariAI", tag: "docs" },
+    ]},
+  ]},
+  { phase: 2, week: "12", title: "RAG & Knowledge Systems", hours: "14–16", topics: [
+    { name: "RAG Architecture", desc: "Retrieval-Augmented Generation end to end: chunking, embedding, vector search, context injection, reranking.", deliverable: "Build a simple RAG system over a set of documents", resources: [
+      { label: "RAG From Scratch — LangChain (video series)", url: "https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23CBtcvK", tag: "video" },
+      { label: "Pinecone RAG Guide", url: "https://www.pinecone.io/learn/retrieval-augmented-generation/", tag: "read" },
+    ]},
+    { name: "Evaluation", desc: "How to measure if an AI system is working: accuracy, faithfulness, relevance. Evaluation frameworks.", deliverable: "Design an evaluation framework for Invari's repair accuracy", resources: [
+      { label: "RAGAS — RAG Evaluation Framework", url: "https://docs.ragas.io/en/latest/", tag: "docs" },
+      { label: "Evaluating LLM Applications — Hamel Husain", url: "https://hamel.dev/blog/posts/evals/", tag: "read" },
+    ]},
+    { name: "Advanced Retrieval", desc: "Hybrid search, metadata filtering, query expansion, HyDE. Concepts, not deep implementation.", deliverable: "Improve your RAG system with 2 advanced techniques", resources: [
+      { label: "Advanced RAG Techniques — LangChain", url: "https://python.langchain.com/docs/concepts/rag/", tag: "docs" },
+    ]},
+  ]},
+  { phase: 2, week: "13", title: "Security, Auth & Trust", hours: "12–15", topics: [
+    { name: "API Security", desc: "OAuth2, API keys, JWT, rate limiting, input validation. Critical for Invari as a proxy handling API traffic.", deliverable: "Audit Invari's security model and write a findings document", resources: [
+      { label: "OAuth 2.0 Simplified", url: "https://aaronparecki.com/oauth-2-simplified/", tag: "read" },
+      { label: "OWASP API Security Top 10", url: "https://owasp.org/API-Security/", tag: "docs" },
+      { label: "JWT Introduction", url: "https://jwt.io/introduction", tag: "read" },
+    ]},
+    { name: "AI Safety Basics", desc: "Prompt injection, jailbreaking, data leakage, PII handling. Your customers will ask about these.", deliverable: "Create a security FAQ for Invari's docs addressing top 10 customer concerns", resources: [
+      { label: "OWASP Top 10 for LLM Applications", url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/", tag: "docs" },
+      { label: "Prompt Injection Explained — Simon Willison", url: "https://simonwillison.net/2023/Apr/14/worst-that-can-happen/", tag: "read" },
+    ]},
+    { name: "Compliance", desc: "SOC2, GDPR basics as they relate to an API proxy handling customer data. Product implications.", deliverable: "Draft the security section of Invari's enterprise sales deck", resources: [
+      { label: "SOC 2 Compliance Guide — Vanta", url: "https://www.vanta.com/collection/soc-2", tag: "read" },
+    ]},
+  ]},
+  { phase: 2, week: "14", title: "System Design for Non-Engineers", hours: "14–16", topics: [
+    { name: "Architecture Patterns", desc: "Microservices vs monolith, event-driven, pub/sub, message queues. Read arch docs fluently.", deliverable: "Draw Invari's current architecture and a proposed future-state architecture", resources: [
+      { label: "DDIA — Chapters 1-4 (buy the book)", url: "https://dataintensive.net/", tag: "read" },
+      { label: "System Design Primer — GitHub", url: "https://github.com/donnemartin/system-design-primer", tag: "read" },
+      { label: "Microservices in 100 Seconds — Fireship", url: "https://www.youtube.com/watch?v=y8OnoxKotPQ", tag: "video" },
+    ]},
+    { name: "Scaling Concepts", desc: "Horizontal vs vertical scaling, load balancing, caching, database sharding. Conceptual understanding.", deliverable: "Explain why each matters for Invari at 1K, 10K, and 100K requests/sec", resources: [
+      { label: "Scaling to 100K Users", url: "https://alexpareto.com/scalability/systems/2020/02/03/scaling-100k.html", tag: "read" },
+    ]},
+    { name: "Trade-off Thinking", desc: "CAP theorem, latency vs consistency, build vs buy. Making trade-off arguments.", deliverable: "Write a 1-pager: '3 architectural decisions Invari needs to make in the next 6 months'", resources: [
+      { label: "CAP Theorem Explained", url: "https://www.ibm.com/topics/cap-theorem", tag: "read" },
+    ]},
+  ]},
+  { phase: 2, week: "15–16", title: "TypeScript & JavaScript", hours: "14–16", topics: [
+    { name: "JS/TS Fundamentals", desc: "Variables, functions, async/await, promises, types. Invari is likely JS/TS-based. The AI tooling ecosystem runs on it.", deliverable: "Rewrite your Python CLI chatbot in TypeScript", resources: [
+      { label: "JavaScript.info — Modern Tutorial", url: "https://javascript.info/", tag: "course" },
+      { label: "TypeScript Handbook", url: "https://www.typescriptlang.org/docs/handbook/intro.html", tag: "docs" },
+      { label: "TypeScript in 100 Seconds — Fireship", url: "https://www.youtube.com/watch?v=zQnBQ4tB3ZA", tag: "video" },
+    ]},
+    { name: "Node.js & npm", desc: "Package management, project structure, common patterns. Read and understand JS code fluently.", deliverable: "Read and annotate 3 files from Invari's codebase written in TS", resources: [
+      { label: "Node.js Getting Started", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", tag: "docs" },
+      { label: "npm Documentation", url: "https://docs.npmjs.com/", tag: "docs" },
+    ]},
+    { name: "Testing Basics", desc: "Unit tests, integration tests, mocking. Understand what 'we need more test coverage' means.", deliverable: "Write 5 basic tests for one of your projects", resources: [
+      { label: "Testing JavaScript — Kent C. Dodds", url: "https://testingjavascript.com/", tag: "course" },
+      { label: "Jest Getting Started", url: "https://jestjs.io/docs/getting-started", tag: "docs" },
+    ]},
+  ]},
+  { phase: 2, week: "17–18", title: "Phase 2 Capstone — Build an AI Tool", hours: "18–20", topics: [
+    { name: "Design & Plan", desc: "Pick a real problem at Trumio or Invari. Design a solution. Write a mini-PRD. Plan the technical approach.", deliverable: "Complete PRD with technical approach documented", resources: [
+      { label: "How to Write a PRD — Lenny Rachitsky", url: "https://www.lennysnewsletter.com/p/how-to-write-a-product-requirements", tag: "read" },
+    ]},
+    { name: "Build & Ship", desc: "Build a working prototype. Not production-ready, but works end-to-end and solves a real problem.", deliverable: "Working prototype (even localhost is fine)", resources: [
+      { label: "Vercel — Deploy for Free", url: "https://vercel.com/", tag: "tool" },
+      { label: "Railway — Simple Deployment", url: "https://railway.app/", tag: "tool" },
+    ]},
+    { name: "Demo & Reflect", desc: "Demo to Dhritiman. Get real technical feedback. Document what you'd change.", deliverable: "5-minute demo recording + written retrospective", resources: [
+      { label: "Loom", url: "https://www.loom.com/", tag: "tool" },
+    ]},
+  ]},
+  // PHASE 3
+  { phase: 3, week: "19–20", title: "AI Research Literacy Sprint", hours: "12–15", topics: [
+    { name: "Reading Papers", desc: "Read ML/AI papers efficiently. Understand the contribution, limitations, and implications — not the math.", deliverable: "Read 6 papers and write 1-paragraph summaries: what it does, why it matters, implications for Invari", resources: [
+      { label: "The Illustrated Transformer", url: "https://jalammar.github.io/illustrated-transformer/", tag: "read" },
+      { label: "Attention Is All You Need (paper)", url: "https://arxiv.org/abs/1706.03762", tag: "read" },
+      { label: "How to Read ML Papers — Andrew Ng", url: "https://www.youtube.com/watch?v=733m6qBH-jI", tag: "video" },
+      { label: "ArXiv Sanity — Paper Discovery", url: "https://arxiv-sanity-lite.com/", tag: "tool" },
+    ]},
+    { name: "Staying Current", desc: "Set up your info pipeline: arxiv summaries, key follows on X, newsletters, podcasts. 30 min/day max.", deliverable: "Create your personal 'AI Intelligence Brief' template and fill it for 2 weeks", resources: [
+      { label: "Latent Space Podcast", url: "https://www.latent.space/podcast", tag: "read" },
+      { label: "The Batch — Andrew Ng", url: "https://www.deeplearning.ai/the-batch/", tag: "read" },
+      { label: "Papers With Code", url: "https://paperswithcode.com/", tag: "tool" },
+    ]},
+    { name: "Translating Research to Product", desc: "The killer skill: reading a paper and asking 'what does this mean for our product?'", deliverable: "Write a memo: '3 Recent Research Developments That Could Impact Invari'", resources: [
+      { label: "Simon Willison's Blog", url: "https://simonwillison.net/", tag: "read" },
+    ]},
+  ]},
+  { phase: 3, week: "21–22", title: "Technical Hiring & Team Evaluation", hours: "12–15", topics: [
+    { name: "Evaluating Engineers", desc: "Assess technical talent: code review signals, interview patterns, portfolio assessment.", deliverable: "Design Invari's technical hiring rubric (for when you hire engineer #2)", resources: [
+      { label: "The Hiring Post — Tptacek", url: "https://sockpuppet.org/blog/2015/03/06/the-hiring-post/", tag: "read" },
+      { label: "How to Hire Engineers — Sam Altman", url: "https://blog.samaltman.com/how-to-hire", tag: "read" },
+    ]},
+    { name: "Code Review Practice", desc: "Review 10 real open-source PRs. Read diffs, understand changes, ask good questions. Focus on proxy/API gateway repos.", deliverable: "Write review comments on 5 PRs (even if you don't submit them)", resources: [
+      { label: "Google's Code Review Guidelines", url: "https://google.github.io/eng-practices/review/reviewer/", tag: "read" },
+      { label: "GitHub — Explore Trending Repos", url: "https://github.com/trending", tag: "tool" },
+    ]},
+    { name: "Technical Debt", desc: "Understanding tech debt, when to pay it down, when to accept it. Product-engineering tension.", deliverable: "Audit Invari's codebase for tech debt and prioritize it with Dhritiman", resources: [
+      { label: "Technical Debt — Martin Fowler", url: "https://martinfowler.com/bliki/TechnicalDebt.html", tag: "read" },
+    ]},
+  ]},
+  { phase: 3, week: "23–24", title: "Competitive Intelligence & Market Architecture", hours: "14–16", topics: [
+    { name: "Competitive Deep Dive", desc: "Technically analyze 5+ competitors: Portkey, Helicone, LiteLLM, Martian, Braintrust. Read their docs, try APIs, read code.", deliverable: "Build a competitive intelligence document with technical comparison matrix", resources: [
+      { label: "Portkey.ai", url: "https://portkey.ai/", tag: "tool" },
+      { label: "Helicone", url: "https://www.helicone.ai/", tag: "tool" },
+      { label: "LiteLLM — GitHub", url: "https://github.com/BerriAI/litellm", tag: "docs" },
+    ]},
+    { name: "Integration Patterns", desc: "How Invari plugs into customer stacks. Proxy patterns, SDK wrappers, middleware approaches.", deliverable: "Design 3 different integration paths for Invari and recommend one", resources: [
+      { label: "API Gateway Patterns — Kong", url: "https://konghq.com/blog/enterprise/what-is-an-api-gateway", tag: "read" },
+    ]},
+    { name: "Pricing via Architecture", desc: "How architecture constrains or enables pricing. Per-request vs per-seat vs usage-based.", deliverable: "Refine Invari's pricing model with technical cost analysis", resources: [
+      { label: "Usage-Based Pricing — OpenView", url: "https://openviewpartners.com/usage-based-pricing/", tag: "read" },
+    ]},
+  ]},
+  { phase: 3, week: "25–26", title: "Final Capstone — The Technical Founder Test", hours: "18–20", topics: [
+    { name: "Investor Deep Dive", desc: "Prepare and deliver a 15-minute technical deep dive on Invari to a simulated (or real) technical investor.", deliverable: "Recorded 15-minute technical pitch with Q&A", resources: [
+      { label: "How VCs Evaluate Deep Tech — a16z", url: "https://a16z.com/", tag: "read" },
+      { label: "Loom", url: "https://www.loom.com/", tag: "tool" },
+    ]},
+    { name: "Architecture Review", desc: "Lead a formal architecture review of Invari with Dhritiman. Come prepared with questions, concerns, proposals.", deliverable: "Written architecture review document with your analysis", resources: [
+      { label: "Architecture Decision Records", url: "https://adr.github.io/", tag: "read" },
+    ]},
+    { name: "Learning Plan 2.0", desc: "Design your ongoing learning system for the next 12 months. What to keep, what to stop, how to stay sharp.", deliverable: "Your personal 'Continuous Learning OS' document", resources: [] },
+  ]},
+];
+
+// ---- RENDER ----
+const grid = document.getElementById('weeksGrid');
+let completedWeeks = {};
+try { completedWeeks = JSON.parse(localStorage.getItem('tfc-completed') || '{}'); } catch(e) {}
+
+function renderWeeks(filterPhaseNum) {
+  grid.innerHTML = '';
+  const filtered = filterPhaseNum === 0 ? weeks : weeks.filter(w => w.phase === filterPhaseNum);
+  filtered.forEach(w => {
+    const id = `week-${w.week.replace(/[–\s]/g, '-')}`;
+    const isCompleted = completedWeeks[id];
+    const card = document.createElement('div');
+    card.className = `week-card phase-${w.phase}${isCompleted ? ' completed' : ''}`;
+    card.id = id;
+    
+    let topicsHTML = w.topics.map(t => {
+      let resHTML = '';
+      if (t.resources && t.resources.length) {
+        resHTML = `<div class="resources-list">${t.resources.map(r => 
+          `<a href="${r.url}" target="_blank" class="resource-link"><span class="resource-tag tag-${r.tag}">${r.tag}</span>${r.label}</a>`
+        ).join('')}</div>`;
+      }
+      return `<div class="topic">
+        <div class="topic-name">${t.name}</div>
+        <div class="topic-desc">${t.desc}</div>
+        <div class="topic-deliverable">📋 Deliverable: ${t.deliverable}</div>
+        ${resHTML}
+      </div>`;
+    }).join('');
+    
+    card.innerHTML = `
+      <div class="week-header" onclick="toggleWeek('${id}')">
+        <div class="week-header-left">
+          <span class="week-num">W${w.week}</span>
+          <span class="week-title">${w.title}</span>
+          <span class="week-hours">${w.hours} hrs/week</span>
+        </div>
+        <div class="week-toggle">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="week-content">
+          ${topicsHTML}
+          <div class="week-check">
+            <input type="checkbox" id="check-${id}" ${isCompleted ? 'checked' : ''} onchange="toggleComplete('${id}', this.checked)">
+            <label for="check-${id}">Mark Week ${w.week} as completed</label>
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function toggleWeek(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+function toggleComplete(id, checked) {
+  if (checked) completedWeeks[id] = true;
+  else delete completedWeeks[id];
+  localStorage.setItem('tfc-completed', JSON.stringify(completedWeeks));
+  document.getElementById(id).classList.toggle('completed', checked);
+  updateProgress();
+}
+
+function filterPhase(num) {
+  document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.phase-tab[data-phase="${num}"]`).classList.add('active');
+  renderWeeks(num);
+}
+
+function updateProgress() {
+  const total = weeks.length;
+  const done = Object.keys(completedWeeks).length;
+  const pct = Math.round((done / total) * 100);
+  
+  document.getElementById('completedCount').textContent = done;
+  document.getElementById('heroCompleted').textContent = done;
+  document.getElementById('remainingCount').textContent = total - done;
+  document.getElementById('percentComplete').textContent = pct + '%';
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('navProgress').style.width = pct + '%';
+  
+  if (done <= 8) document.getElementById('currentPhase').textContent = '1';
+  else if (done <= 16) document.getElementById('currentPhase').textContent = '2';
+  else document.getElementById('currentPhase').textContent = '3';
+}
+
+function closeMobileNav() {
+  document.querySelector('.nav-links').classList.remove('open');
+}
+
+// Active nav highlighting
+const sections = ['curriculum', 'resources', 'daily', 'progress'];
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 100;
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (scrollY >= el.offsetTop && scrollY < el.offsetTop + el.offsetHeight) {
+      link && link.classList.add('active');
+    } else {
+      link && link.classList.remove('active');
+    }
+  });
+});
+
+// Init
+renderWeeks(0);
+updateProgress();
+</script>
+</body>
+</html>
